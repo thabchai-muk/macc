@@ -12,7 +12,7 @@
         .hero-bg { background: linear-gradient(rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.8)), url('https://images.unsplash.com/photo-1554224155-6726b3ff0a77?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; }
     </style>
 </head>
-<body class="bg-gray-50 text-slate-800">
+<body id="top" class="bg-gray-50 text-slate-800">
 
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4">
@@ -25,7 +25,7 @@
                 </div>
                 
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#" class="text-gray-600 hover:text-blue-600 font-medium">หน้าแรก</a>
+                    <a href="#top" class="text-gray-600 hover:text-blue-600 font-medium">หน้าแรก</a>
                     <a href="#services" class="text-gray-600 hover:text-blue-600 font-medium">บริการของเรา</a>
                     <a href="#about" class="text-gray-600 hover:text-blue-600 font-medium">เกี่ยวกับเรา</a>
                     <a href="#contact" class="text-gray-600 hover:text-blue-600 font-medium">ติดต่อเรา</a>
@@ -70,6 +70,16 @@
         </div>
     </section>
 
+    <section id="about" class="py-16 max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold text-slate-800 mb-4">เกี่ยวกับเรา</h2>
+        <div class="w-16 h-1 bg-blue-600 mx-auto mb-6"></div>
+        <!-- TODO(Mukda): replace with real firm story, credentials, and service area -->
+        <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto">
+            สำนักงานมุกดาการบัญชี ให้บริการรับทำบัญชี ตรวจสอบบัญชี และที่ปรึกษาภาษีสำหรับธุรกิจ
+            รายละเอียดประวัติสำนักงานและทีมงานจะอัปเดตเมื่อได้รับข้อมูลจากเจ้าของกิจการ
+        </p>
+    </section>
+
     <section id="contact" class="bg-slate-50 py-16">
         <div class="max-w-4xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold text-slate-800 mb-8">สนใจใช้บริการ? ติดต่อเราได้ทันที</h2>
@@ -79,37 +89,54 @@
                         <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i class="fa-solid fa-phone"></i></div>
                         <div>
                             <div class="text-sm text-gray-400">เบอร์โทรศัพท์</div>
-                            <div class="font-bold text-lg">08x-xxx-xxxx</div>
+                            <!-- TODO(Mukda): replace with real phone -->
+                            <div class="font-bold text-lg text-slate-500">รออัปเดตเบอร์ติดต่อ</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-4">
                         <div class="bg-green-100 p-3 rounded-full text-green-600"><i class="fa-brands fa-line"></i></div>
                         <div>
                             <div class="text-sm text-gray-400">Line ID</div>
-                            <div class="font-bold text-lg">@muk-account</div>
+                            <!-- TODO(Mukda): confirm real Line ID -->
+                            <div class="font-bold text-lg text-slate-500">รออัปเดต Line ID</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-4">
                         <div class="bg-red-100 p-3 rounded-full text-red-600"><i class="fa-solid fa-envelope"></i></div>
                         <div>
                             <div class="text-sm text-gray-400">อีเมล</div>
-                            <div class="font-bold text-lg">contact@example.com</div>
+                            <!-- TODO(Mukda): replace with real email -->
+                            <div class="font-bold text-lg text-slate-500">รออัปเดตอีเมล</div>
                         </div>
                     </div>
+                    <p class="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-lg p-3">
+                        ช่องทางติดต่อยังเป็น placeholder — กรุณาใส่เบอร์ / อีเมล / Line จริงก่อนเผยแพร่
+                    </p>
                 </div>
                 
-                <form class="space-y-4 text-left">
-                    <input type="text" placeholder="ชื่อของคุณ" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                    <input type="text" placeholder="เบอร์โทรติดต่อ" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">ส่งข้อความให้โทรกลับ</button>
+                <form id="contact-callback-form" class="space-y-4 text-left" onsubmit="return handleContactSubmit(event)">
+                    <input type="text" name="name" required placeholder="ชื่อของคุณ" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    <input type="tel" name="phone" required placeholder="เบอร์โทรติดต่อ" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">ส่งข้อความให้โทรกลับ</button>
+                    <p id="contact-form-note" class="text-xs text-gray-400">ฟอร์มนี้ยังไม่เชื่อมต่อระบบส่งอีเมล — ใช้เป็นตัวอย่าง UI</p>
                 </form>
             </div>
         </div>
     </section>
 
     <footer class="bg-slate-800 text-slate-400 py-8 text-center text-sm">
-        <p>© 2024 สำนักงานมุกดาการบัญชี. สงวนลิขสิทธิ์.</p>
+        <p>© 2026 สำนักงานมุกดาการบัญชี. สงวนลิขสิทธิ์.</p>
     </footer>
+
+    <script>
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const note = document.getElementById('contact-form-note');
+            note.className = 'text-xs text-amber-700';
+            note.textContent = 'ยังไม่สามารถส่งข้อความได้ — รอเชื่อมต่อช่องทางติดต่อจริง (TODO: Mukda)';
+            return false;
+        }
+    </script>
 
 </body>
 </html>
