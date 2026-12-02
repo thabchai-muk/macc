@@ -42,11 +42,16 @@
 
     <div class="max-w-7xl mx-auto">
         <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 mb-4 no-print">
-            <div class="flex justify-between items-center mb-2">
-                <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-briefcase text-blue-600"></i> M-Audit Pro <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">Universal</span>
-                </h1>
-                <div class="flex gap-2">
+            <div class="flex justify-between items-center mb-2 gap-3 flex-wrap">
+                <div>
+                    <a href="../portal/index.html" class="inline-flex items-center gap-1 bg-gray-100 hover:bg-gray-200 text-gray-600 px-3 py-1 rounded text-xs font-bold transition mb-2">
+                        <i class="fa-solid fa-arrow-left"></i> กลับเมนู
+                    </a>
+                    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-blue-600"></i> M-Audit Pro <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">Universal</span>
+                    </h1>
+                </div>
+                <div class="flex gap-2 items-center">
                     <input type="text" id="client-name" placeholder="ชื่อบริษัท..." class="border p-1.5 rounded text-sm w-48" oninput="saveData()">
                     <button onclick="clearAll()" class="text-red-400 text-xs underline">ล้างข้อมูล</button>
                 </div>

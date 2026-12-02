@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Management Report V.9 (M-Reports)</title>
+    <title>M-Reports | Management Report</title>
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -36,7 +36,7 @@
                 <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
                     <i class="fa-solid fa-chart-line text-blue-600"></i> Management Report
                 </h1>
-                <input type="text" id="company-name" class="w-full text-gray-500 font-bold focus:outline-none mt-1 text-lg placeholder-gray-300" placeholder="ระบุชื่อบริษัท..." value="บริษัท ตัวอย่าง จำกัด" oninput="autoSave()">
+                <input type="text" id="company-name" class="w-full text-gray-500 font-bold focus:outline-none mt-1 text-lg placeholder-gray-300" placeholder="ระบุชื่อบริษัท..." value="" oninput="autoSave()">
             </div>
             
             <div class="flex items-center gap-2 flex-wrap justify-end">
@@ -130,6 +130,7 @@
         function renderAll() {
             renderDashboard();
             renderPnL();
+            renderBS();
             renderSettings();
         }
 
@@ -150,6 +151,8 @@
             document.getElementById('dash-rev').innerText = rev.toLocaleString('th-TH', {minimumFractionDigits: 2});
             document.getElementById('dash-exp').innerText = (cost + exp).toLocaleString('th-TH', {minimumFractionDigits: 2});
             document.getElementById('dash-net').innerText = (rev - cost - exp).toLocaleString('th-TH', {minimumFractionDigits: 2});
+            // Cash KPI needs BS mapping categories — show dash until implemented
+            document.getElementById('dash-cash').innerText = DATA_STORE.length ? '—' : '0.00';
         }
 
         function renderPnL() {
@@ -165,6 +168,13 @@
                 if(sum !== 0) html += `<tr class="border-b"><td class="p-2 pl-4">${cat.name}</td><td class="p-2 text-right">${sum.toLocaleString('th-TH', {minimumFractionDigits: 2})}</td></tr>`;
             });
             table.innerHTML = html;
+        }
+
+        function renderBS() {
+            const table = document.getElementById('table-bs');
+            if (!table) return;
+            // Balance sheet needs asset/liability/equity category types — not yet in CATEGORIES
+            table.innerHTML = `<tr><td class="p-8 text-center text-gray-400">งบดุลยังไม่พร้อม — ต้องเพิ่มหมวดสินทรัพย์/หนี้สิน/ส่วนของเจ้าของและการแมปบัญชี (TODO)</td></tr>`;
         }
 
         // --- 5. IMPORT EXCEL ---
@@ -203,11 +213,14 @@
             if(m) MAPPING_DB = JSON.parse(m);
             const c = localStorage.getItem('v9_cat');
             if(c) CATEGORIES = JSON.parse(c);
+            const company = localStorage.getItem('v9_company');
+            if(company) document.getElementById('company-name').value = company;
         }
         function autoSave() {
             localStorage.setItem('v9_data', JSON.stringify(DATA_STORE));
             localStorage.setItem('v9_map', JSON.stringify(MAPPING_DB));
             localStorage.setItem('v9_cat', JSON.stringify(CATEGORIES));
+            localStorage.setItem('v9_company', document.getElementById('company-name').value || '');
         }
         function saveFile() {
              const d = JSON.stringify({data:DATA_STORE, map:MAPPING_DB, cat:CATEGORIES});
@@ -216,7 +229,12 @@
              a.download = "m-report-backup.json";
              a.click();
         }
-        function resetAll() { if(confirm('ล้างข้อมูล?')) { localStorage.clear(); location.reload(); } }
+        function resetAll() {
+            if(confirm('ล้างข้อมูล M-Reports ในเครื่องนี้?')) {
+                ['v9_data','v9_map','v9_cat','v9_company'].forEach(k => localStorage.removeItem(k));
+                location.reload();
+            }
+        }
         
         // --- 7. SETTINGS ---
         function renderSettings() {
@@ -236,15 +254,41 @@
 
         // --- 8. CHARTS ---
         function renderCharts() {
+            // Charts stay illustrative until monthly series + mapped expense splits exist
+            let rev = 0, cost = 0, exp = 0;
+            DATA_STORE.forEach(row => {
+                const cat = CATEGORIES.find(c => c.id === MAPPING_DB[row.accCode]);
+                if (!cat) return;
+                if (cat.type === 'rev') rev += row.amount;
+                if (cat.type === 'cost') cost += row.amount;
+                if (cat.type === 'exp') exp += row.amount;
+            });
             const ctx1 = document.getElementById('chartTrend');
             if(ctx1) {
                 if(window.myChart1) window.myChart1.destroy();
-                window.myChart1 = new Chart(ctx1, { type: 'line', data: { labels: ['ม.ค.','ก.พ.','มี.ค.'], datasets: [{label:'รายได้',data:[10,20,15], borderColor:'blue'}] } });
+                window.myChart1 = new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: ['รายได้', 'ต้นทุน', 'ค่าใช้จ่าย', 'กำไรสุทธิ'],
+                        datasets: [{
+                            label: 'ยอดรวมที่แมปแล้ว',
+                            data: [rev, cost, exp, rev - cost - exp],
+                            backgroundColor: ['#3b82f6', '#f97316', '#ef4444', '#22c55e']
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
             }
             const ctx2 = document.getElementById('chartPie');
             if(ctx2) {
                 if(window.myChart2) window.myChart2.destroy();
-                window.myChart2 = new Chart(ctx2, { type: 'doughnut', data: { labels: ['A','B'], datasets: [{data:[70,30], backgroundColor:['#ef4444','#22c55e']}] } });
+                const pieData = [cost, exp].every(v => v === 0) ? [1] : [cost, exp];
+                const pieLabels = [cost, exp].every(v => v === 0) ? ['ยังไม่มีข้อมูล'] : ['ต้นทุน', 'ค่าใช้จ่าย'];
+                window.myChart2 = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: { labels: pieLabels, datasets: [{ data: pieData, backgroundColor: ['#f97316', '#ef4444'] }] },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
             }
         }
     </script>

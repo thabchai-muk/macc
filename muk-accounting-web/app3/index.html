@@ -192,6 +192,9 @@
 
     <div class="app-container">
         <div id="license-screen" class="license-card text-center">
+            <div class="text-start mb-3">
+                <a href="../portal/index.html" class="btn btn-sm btn-outline-secondary">← กลับเมนู Portal</a>
+            </div>
             <h2 class="mb-4">เข้าสู่ระบบด้วยบัญชีอีเมล</h2>
             <div class="mb-3">
                 <input type="text" id="license-key-input" class="form-control" placeholder="ป้อน Email" required>
@@ -205,19 +208,23 @@
                 <button onclick="sendPasswordReset()" class="btn btn-link p-0">ลืมรหัสผ่าน</button>
                 <button onclick="alert('กรุณาติดต่อผู้ดูแลระบบเพื่อสร้างบัญชี');" class="btn btn-link p-0">สร้างบัญชี</button>
             </p>
+            <p class="mt-2 text-muted small">ทดสอบในเครื่อง: local@test.com / localtest</p>
         </div>
 
         <div id="main-app" class="hidden">
             <h1 class="text-center">ระบบจัดการเงินเดือนอัจฉริยะ (Payroll Management System)</h1>
             
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div class="tab-menu nav nav-tabs">
                     <button class="tablinks nav-link active" onclick="openTab(event, 'settings')">ตั้งค่า</button>
                     <button class="tablinks nav-link" onclick="openTab(event, 'employees')">จัดการพนักงาน</button>
                     <button class="tablinks nav-link" onclick="openTab(event, 'payroll')">ประมวลผลเงินเดือน</button>
                     <button class="tablinks nav-link" onclick="openTab(event, 'reports')">รายงาน</button>
                 </div>
-                <button onclick="logoutAuth()" class="btn btn-danger btn-sm">ออกจากระบบ</button>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="../portal/index.html" class="btn btn-outline-secondary btn-sm">← กลับเมนู</a>
+                    <button onclick="logoutAuth()" class="btn btn-danger btn-sm">ออกจากระบบ</button>
+                </div>
             </div>
 
             <div id="settings" class="tab-content" style="display: block;">
